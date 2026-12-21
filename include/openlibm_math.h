@@ -261,8 +261,16 @@ OLM_DLLEXPORT double	expm1(double);
 OLM_DLLEXPORT double	fma(double, double, double);
 OLM_DLLEXPORT double	hypot(double, double);
 OLM_DLLEXPORT int	ilogb(double) __pure2;
+/*
+ * libc++'s <math.h> provides isinf(double) and isnan(double) as C++ functions and re-exports them
+ * into the global namespace. Declaring the C versions as well conflicts with those (same
+ * parameters, different return type), which GCC rejects. Clang only accepts it because libc++
+ * marks its overloads with enable_if. C and C++ without libc++ still get the declarations.
+ */
+#if !(defined(__cplusplus) && defined(_LIBCPP_VERSION))
 OLM_DLLEXPORT int	(isinf)(double) __pure2;
 OLM_DLLEXPORT int	(isnan)(double) __pure2;
+#endif
 OLM_DLLEXPORT double	lgamma(double);
 OLM_DLLEXPORT long long llrint(double);
 OLM_DLLEXPORT long long llround(double);
